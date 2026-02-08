@@ -485,7 +485,7 @@
 
     // Animate counter on scroll
     let counted = false;
-    const targetCount = 47; // Update this as list grows
+    let targetCount = 0; // Real count — update as list grows
 
     function animateCounter() {
       if (counted) return;
