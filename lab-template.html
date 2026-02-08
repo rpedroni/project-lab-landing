@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- 
+    🐒 LAB PRODUCT LANDING PAGE TEMPLATE
+    =====================================
+    To create a new product landing:
+    1. Copy this file as /products/[slug].html
+    2. Edit the CONFIG object below
+    3. Push to GitHub Pages
+    4. Link from Instagram bio: rpedroni.github.io/project-lab-landing/products/[slug]
+    
+    Time to deploy a new product page: ~5 min
+  -->
+  <title id="page-title">🧪 Lab do Pedroni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg: #111111;
+      --card: #1a1a1a;
+      --accent: #06d6a0;
+      --accent-dim: rgba(6, 214, 160, 0.1);
+      --accent-border: rgba(6, 214, 160, 0.2);
+      --text: #ffffff;
+      --text-dim: #888888;
+      --red: #e74c3c;
+      --yellow: #f1c40f;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: 
+        linear-gradient(rgba(6, 214, 160, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 214, 160, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-tl {
+      position: fixed;
+      top: -300px; left: -300px;
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(6, 214, 160, 0.06) 0%, transparent 60%);
+      pointer-events: none; z-index: 0;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Nav */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0 40px;
+    }
+
+    .nav-brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--text-dim);
+      text-decoration: none;
+    }
+    .nav-brand:hover { color: var(--accent); }
+
+    .nav-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .badge-live { background: var(--accent); color: var(--bg); }
+    .badge-soon { background: var(--yellow); color: var(--bg); }
+    .badge-dead { background: var(--red); color: var(--text); }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 20px 0 48px;
+    }
+
+    .hero-emoji {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 7vw, 44px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 .accent { color: var(--accent); }
+
+    .hero .tagline {
+      font-size: 18px;
+      color: var(--text-dim);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* Screenshot/Demo */
+    .demo-section {
+      margin: 32px 0;
+      text-align: center;
+    }
+
+    .demo-frame {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .demo-frame img {
+      width: 100%;
+      display: block;
+    }
+
+    .demo-frame iframe {
+      width: 100%;
+      height: 500px;
+      border: none;
+    }
+
+    .demo-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-dim);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* How it works */
+    .how-section {
+      padding: 40px 0;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 24px;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--accent);
+      background: var(--accent-dim);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-text h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step-text p {
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+
+    /* CTA */
+    .cta-section {
+      background: var(--card);
+      border: 1px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 40px 32px;
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .cta-section h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .cta-section .subtitle {
+      color: var(--text-dim);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 14px;
+      padding: 16px 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(6, 214, 160, 0.3);
+    }
+
+    /* Inline form (for email capture variant) */
+    .inline-form {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .inline-form input {
+      width: 100%;
+      background: var(--bg);
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 14px 18px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .inline-form input:focus { border-color: var(--accent); }
+    .inline-form input::placeholder { color: #555; }
+
+    .inline-form button {
+      width: 100%;
+    }
+
+    .success-inline {
+      display: none;
+      padding: 20px;
+    }
+
+    .success-inline.show { display: block; }
+    .success-inline .emoji { font-size: 48px; margin-bottom: 12px; }
+    .success-inline h3 { color: var(--accent); margin-bottom: 4px; }
+    .success-inline p { color: var(--text-dim); font-size: 14px; }
+
+    /* Sunset timer (for Lab products) */
+    .sunset-bar {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 24px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+    }
+
+    .sunset-label { color: var(--text-dim); }
+    .sunset-timer { color: var(--accent); font-weight: 600; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 48px 0 32px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .footer a { color: var(--accent); text-decoration: none; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .container { padding: 24px 16px; }
+      .cta-section { padding: 32px 20px; }
+      .demo-frame iframe { height: 350px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-tl"></div>
+
+  <div class="container">
+    <!-- Nav -->
+    <nav class="nav">
+      <a href="../" class="nav-brand">🐒 lab do pedroni</a>
+      <span class="nav-badge badge-live" id="status-badge">GRÁTIS</span>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-emoji" id="hero-emoji">🔍</div>
+      <h1 id="hero-title">Produto <span class="accent">Incrível</span></h1>
+      <p class="tagline" id="hero-tagline">Uma frase que explica o valor em 10 palavras ou menos.</p>
+    </div>
+
+    <!-- Sunset timer (14-day Lab window) -->
+    <div class="sunset-bar" id="sunset-bar" style="display: none;">
+      <span class="sunset-label">⏳ grátis por mais</span>
+      <span class="sunset-timer" id="sunset-timer">14 dias</span>
+    </div>
+
+    <!-- Demo -->
+    <div class="demo-section" id="demo-section" style="display: none;">
+      <div class="demo-frame">
+        <!-- Filled by config: screenshot image or live iframe -->
+      </div>
+      <p class="demo-caption" id="demo-caption"></p>
+    </div>
+
+    <!-- How it works -->
+    <div class="how-section" id="how-section" style="display: none;">
+      <h2 class="section-label">como funciona</h2>
+      <div id="steps-container"></div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section" id="cta-section">
+      <h2 id="cta-title">Quer testar?</h2>
+      <p class="subtitle" id="cta-subtitle">Grátis por 14 dias. Sem cartão.</p>
+
+      <!-- CTA variant: direct link -->
+      <div id="cta-link" style="display: none;">
+        <a href="#" class="btn-cta" id="cta-button" target="_blank">abrir agora 🚀</a>
+      </div>
+
+      <!-- CTA variant: email capture -->
+      <div id="cta-email" style="display: none;">
+        <div class="inline-form" id="email-form-container">
+          <form id="email-form">
+            <input type="email" name="email" placeholder="seu melhor email" required>
+            <button type="submit" class="btn-cta" style="width:100%">quero testar 🚀</button>
+          </form>
+        </div>
+        <div class="success-inline" id="email-success">
+          <div class="emoji">🐒✅</div>
+          <h3>Anotado!</h3>
+          <p>Te aviso quando estiver pronto.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      feito com 🐒 e IA por <a href="https://instagram.com/rpedroni" target="_blank">@rpedroni</a>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================================
+    // 🐒 PRODUCT CONFIG — Edit this for each new product
+    // ==========================================================
+    const CONFIG = {
+      // Product info
+      slug: 'example',
+      emoji: '🔍',
+      title: 'Produto <span class="accent">Incrível</span>',
+      tagline: 'Uma frase que explica o valor em 10 palavras ou menos.',
+      
+      // Status: 'live' | 'soon' | 'dead'
+      status: 'live',
+      statusText: 'GRÁTIS',
+      
+      // Demo: 'screenshot' | 'iframe' | 'none'
+      demoType: 'none',
+      demoUrl: '', // screenshot URL or iframe URL
+      demoCaption: '',
+      
+      // Sunset: set launchDate to enable 14-day countdown
+      // Format: '2026-02-15' (ISO date)
+      launchDate: null,
+      sunsetDays: 14,
+      
+      // Steps (how it works) — array of { title, desc }
+      steps: [],
+      
+      // CTA: 'link' | 'email'
+      ctaType: 'link',
+      ctaTitle: 'Quer testar?',
+      ctaSubtitle: 'Grátis por 14 dias. Sem cartão.',
+      ctaButtonText: 'abrir agora 🚀',
+      ctaUrl: '#', // for ctaType: 'link'
+      
+      // Email capture (for ctaType: 'email')
+      formEmail: 'ricardo@rpedroni.com', // formsubmit.co target
+    };
+
+    // ==========================================================
+    // 🔧 RENDER — Don't edit below unless customizing
+    // ==========================================================
+    
+    function render() {
+      // Title
+      document.getElementById('page-title').textContent = `🧪 ${CONFIG.slug} — Lab do Pedroni`;
+      document.getElementById('hero-emoji').textContent = CONFIG.emoji;
+      document.getElementById('hero-title').innerHTML = CONFIG.title;
+      document.getElementById('hero-tagline').textContent = CONFIG.tagline;
+      
+      // Status badge
+      const badge = document.getElementById('status-badge');
+      badge.textContent = CONFIG.statusText || CONFIG.status.toUpperCase();
+      badge.className = 'nav-badge';
+      if (CONFIG.status === 'live') badge.classList.add('badge-live');
+      else if (CONFIG.status === 'soon') badge.classList.add('badge-soon');
+      else if (CONFIG.status === 'dead') badge.classList.add('badge-dead');
+      
+      // Sunset timer
+      if (CONFIG.launchDate) {
+        const sunset = document.getElementById('sunset-bar');
+        const timer = document.getElementById('sunset-timer');
+        const launch = new Date(CONFIG.launchDate);
+        const end = new Date(launch.getTime() + CONFIG.sunsetDays * 86400000);
+        const now = new Date();
+        const daysLeft = Math.max(0, Math.ceil((end - now) / 86400000));
+        
+        if (daysLeft > 0) {
+          sunset.style.display = 'flex';
+          timer.textContent = `${daysLeft} dia${daysLeft !== 1 ? 's' : ''}`;
+        } else {
+          sunset.style.display = 'flex';
+          timer.textContent = 'expirado ☠️';
+          timer.style.color = 'var(--red)';
+        }
+      }
+      
+      // Demo
+      if (CONFIG.demoType !== 'none' && CONFIG.demoUrl) {
+        const section = document.getElementById('demo-section');
+        section.style.display = 'block';
+        const frame = section.querySelector('.demo-frame');
+        
+        if (CONFIG.demoType === 'screenshot') {
+          frame.innerHTML = `<img src="${CONFIG.demoUrl}" alt="Demo screenshot">`;
+        } else if (CONFIG.demoType === 'iframe') {
+          frame.innerHTML = `<iframe src="${CONFIG.demoUrl}" loading="lazy"></iframe>`;
+        }
+        
+        if (CONFIG.demoCaption) {
+          document.getElementById('demo-caption').textContent = CONFIG.demoCaption;
+        }
+      }
+      
+      // Steps
+      if (CONFIG.steps.length > 0) {
+        const section = document.getElementById('how-section');
+        section.style.display = 'block';
+        const container = document.getElementById('steps-container');
+        
+        CONFIG.steps.forEach((step, i) => {
+          container.innerHTML += `
+            <div class="step">
+              <div class="step-num">${i + 1}</div>
+              <div class="step-text">
+                <h3>${step.title}</h3>
+                <p>${step.desc}</p>
+              </div>
+            </div>
+          `;
+        });
+      }
+      
+      // CTA
+      document.getElementById('cta-title').textContent = CONFIG.ctaTitle;
+      document.getElementById('cta-subtitle').textContent = CONFIG.ctaSubtitle;
+      
+      if (CONFIG.ctaType === 'link') {
+        const linkDiv = document.getElementById('cta-link');
+        linkDiv.style.display = 'block';
+        const btn = document.getElementById('cta-button');
+        btn.href = CONFIG.ctaUrl;
+        btn.textContent = CONFIG.ctaButtonText;
+      } else if (CONFIG.ctaType === 'email') {
+        document.getElementById('cta-email').style.display = 'block';
+        
+        document.getElementById('email-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = e.target.email.value.trim();
+          if (!email) return;
+          
+          try {
+            await fetch(`https://formsubmit.co/ajax/${CONFIG.formEmail}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                email,
+                product: CONFIG.slug,
+                _subject: `🧪 Interesse: ${CONFIG.slug} — ${email}`
+              })
+            });
+          } catch (err) { /* still show success */ }
+          
+          document.getElementById('email-form-container').style.display = 'none';
+          document.getElementById('email-success').classList.add('show');
+        });
+      }
+    }
+    
+    render();
+  </script>
+</body>
+</html>
