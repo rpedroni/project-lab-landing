@@ -289,66 +289,47 @@ cat >> "$DIR/index.html" << HEREDOC_CTA
       <p class="sub">Zero spam. Só um aviso quando sair.</p>
 
       <form class="email-form" id="signup-form">
-        <input type="email" id="email-input" placeholder="seu@email.com" required>
-        <button type="submit">Avisa-me 🔔</button>
+        <input type="email" name="email" id="email-input" placeholder="seu@email.com" required>
+        <button type="submit" id="submit-btn">Avisa-me 🔔</button>
       </form>
 
       <div class="success-msg" id="success-msg">
         ✅ Anotado! Você vai ser o primeiro a saber.
       </div>
-
-      <div class="counter" id="counter" style="display:none">
-        <span>👥</span> <span id="count">0</span> pessoas interessadas
-      </div>
     </div>
 
     <div class="footer">
-      <p><a href="https://rpedroni.github.io/project-lab-landing/">← Voltar pro Lab</a></p>
+      <p><a href="https://rpedroni.com.br/project-lab-landing/">← Voltar pro Lab</a></p>
       <p style="margin-top: 8px">Feito com ☕ por <a href="https://instagram.com/rpedroni" target="_blank">@rpedroni</a></p>
     </div>
   </div>
 
   <script>
-    // Simple email collection via localStorage + optional webhook
-    const IDEA_KEY = '$FORM_ID';
-
-    // Load existing signups
-    const stored = JSON.parse(localStorage.getItem('lab-signups') || '{}');
-    const signups = stored[IDEA_KEY] || [];
-
-    // Show counter if signups exist
-    if (signups.length > 0) {
-      document.getElementById('counter').style.display = 'inline-flex';
-      document.getElementById('count').textContent = signups.length;
-    }
-
     document.getElementById('signup-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('email-input').value.trim();
       if (!email) return;
 
-      // Store locally
-      if (!signups.includes(email)) {
-        signups.push(email);
-        const all = JSON.parse(localStorage.getItem('lab-signups') || '{}');
-        all[IDEA_KEY] = signups;
-        localStorage.setItem('lab-signups', JSON.stringify(all));
-      }
+      const btn = document.getElementById('submit-btn');
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
 
-      // Show success
+      try {
+        await fetch('https://formsubmit.co/ajax/ric.pedroni@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            email,
+            idea: '$SLUG',
+            _subject: '🐒 Lab Signup: $TITLE',
+            _template: 'box',
+            _captcha: 'false'
+          })
+        });
+      } catch(err) { /* silent */ }
+
       document.getElementById('signup-form').style.display = 'none';
       document.getElementById('success-msg').style.display = 'block';
-      document.getElementById('counter').style.display = 'inline-flex';
-      document.getElementById('count').textContent = signups.length;
-
-      // Optional: send to webhook (uncomment and set URL)
-      // try {
-      //   await fetch('YOUR_WEBHOOK_URL', {
-      //     method: 'POST',
-      //     headers: { 'Content-Type': 'application/json' },
-      //     body: JSON.stringify({ idea: IDEA_KEY, email, timestamp: new Date().toISOString() })
-      //   });
-      // } catch(e) { /* silent fail — local storage is the backup */ }
     });
   </script>
 </body>
